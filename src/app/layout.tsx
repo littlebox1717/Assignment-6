@@ -4,6 +4,15 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import PlanProvider from "@/context/PlanProvider";
 
+
+import { Oswald } from "next/font/google";
+
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -23,16 +32,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased ${oswald.className}`}
     >
       <body className="min-h-full flex flex-col bg-black">
         <PlanProvider >
 
         <Navbar />
-
+       
         <div>
            {children}
-        
         </div>
         </PlanProvider>
        
