@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaDumbbell } from "react-icons/fa";
+
 import { IoArrowBack } from "react-icons/io5";
 
 const NotFound = () => {

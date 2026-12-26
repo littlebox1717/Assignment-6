@@ -4,9 +4,9 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import PlanProvider from "@/context/PlanProvider";
 
-
 import { Oswald } from "next/font/google";
-
+import Footer from "@/components/Footer";
+import { Toaster } from "react-hot-toast";
 
 const oswald = Oswald({
   subsets: ["latin"],
@@ -35,16 +35,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased ${oswald.className}`}
     >
       <body className="min-h-full flex flex-col bg-black">
-        <PlanProvider >
+        <PlanProvider>
+          <Navbar />
 
-        <Navbar />
-       
-        <div>
-           {children}
-        </div>
+          <div>{children}</div>
+          <Footer />
+          <Toaster/>
         </PlanProvider>
-       
-        </body>
+      </body>
     </html>
   );
 }
