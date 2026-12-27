@@ -1,5 +1,6 @@
 "use client";
 
+import { libraryType } from "@/Type/type";
 import {
   createContext,
   Dispatch,
@@ -8,23 +9,24 @@ import {
   useState,
 } from "react";
 
-export type Workout = {
-  id: number;
-  name: string;
-};
 
 type PlanContextType = {
-  plan: Workout[];
-  setPlan: Dispatch<SetStateAction<Workout[]>>;
-  save: Workout[];
-  setSave: Dispatch<SetStateAction<Workout[]>>;
+  plan: libraryType[];
+  setPlan: Dispatch<SetStateAction<libraryType[]>>;
+  save: libraryType[];
+  setSave: Dispatch<SetStateAction<libraryType[]>>;
 };
 
-export const Plancontext = createContext<PlanContextType | null>(null);
+export const Plancontext = createContext<PlanContextType>({
+  plan:[],
+  setPlan:()=>{},
+  save:[],
+  setSave:()=>{},
+});
 
 const PlanProvider = ({ children }: { children: ReactNode }) => {
-  const [plan, setPlan] = useState<Workout[]>([]);
-  const [save, setSave] = useState<Workout[]>([]);
+  const [plan, setPlan] = useState<libraryType[]>([]);
+  const [save, setSave] = useState<libraryType[]>([]);
 
   const shareData = {
     plan,

@@ -16,9 +16,10 @@ const Savedbutton = ({ work }: { work: libraryType }) => {
   const { save, setSave } = context;
 
   const isSave = save.some((s)=>s.id === work.id);
+  const isFull = save.length >= 5;
 
   const handleSave = () => {
-
+    if(isFull) return toast.error('Filled five!');
     if(isSave) return toast.error('Already Selected!')
     setSave([...save, work]);
     toast.success('Selected!');
@@ -28,8 +29,9 @@ const Savedbutton = ({ work }: { work: libraryType }) => {
   return (
     <div>
       <button
-        className="border border-white/20 bg-[#171D2A] text-white font-bold rounded-xl px-5 py-3 flex justify-center items-center gap-2 hover:border-[#CCFF00] hover:text-[#CCFF00] hover:-translate-y-1 transition duration-300"
+        className="border border-white/20 bg-[#171D2A] text-white font-bold rounded-xl px-5 py-3 flex justify-center items-center gap-2 hover:border-[#CCFF00] hover:text-[#CCFF00] hover:-translate-y-1 transition duration-300 disabled:cursor-not-allowed disabled:pointer-events-auto"
         onClick={handleSave}
+        disabled={isSave}
       >
         <LuBookmark className="text-xl" />
         Save for later
