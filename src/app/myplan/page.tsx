@@ -1,5 +1,6 @@
 "use client";
 import MyPlanCard from "@/components/MyplanCard";
+import MyPlanCardTwo from "@/components/MyplanCardTwo";
 import { Plancontext } from "@/context/PlanProvider";
 import Link from "next/link";
 import { useContext, useState } from "react";
@@ -75,13 +76,12 @@ const PlanPage = () => {
 
     return (
       <div className="grid grid-cols-1 gap-5">
-        {sortedList.map((workout) => (
-          <MyPlanCard
-            key={workout.id}
-            workout={workout}
-            onRemove={handleRemove}
-          />
-        ))}
+        {sortedList.map((workout) => {
+          const Card = active === "save" ? MyPlanCardTwo : MyPlanCard;
+          return (
+            <Card key={workout.id} workout={workout} onRemove={handleRemove} />
+          );
+        })}
       </div>
     );
   };
