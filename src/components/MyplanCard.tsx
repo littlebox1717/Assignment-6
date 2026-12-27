@@ -8,6 +8,7 @@ import { TiStarOutline } from "react-icons/ti";
 import { libraryType } from "@/Type/type";
 import Link from "next/link";
 import { X } from "lucide-react";
+import toast from "react-hot-toast";
 
 type MyPlanCardProps = {
   workout: libraryType;
@@ -74,14 +75,20 @@ const MyPlanCard = ({ workout, onRemove }: MyPlanCardProps) => {
         </Link>
 
         <button
-          onClick={() => onRemove(workout.id)}
-          className="bg-[#CCFF00] text-black border border-[#CCFF00]  px-5 py-2.5 rounded-3xl text-sm font-semibold "
+          onClick={() =>{onRemove(workout.id)
+            toast.success("Done Plan!!");
+          }
+          }
+          className="bg-[#CCFF00] text-black border border-[#CCFF00]  px-5 py-2.5 rounded-3xl text-sm font-semibold"
+          
         >
           Mark as Done
         </button>
 
         <button
-          onClick={() => onRemove(workout.id)}
+          onClick={() => {onRemove(workout.id)
+             toast.error("Removed!");
+          }}
           aria-label="Remove workout"
           title="Remove workout"
           className="flex items-center justify-center w-10 h-10 text-gray-400 border border-[#444] hover:border-[#CCFF00]  hover:text-[#CCFF00] rounded-full transition duration-300"

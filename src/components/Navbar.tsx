@@ -1,9 +1,10 @@
 import Image from "next/image";
 import logo from "@/asset/logo.png";
-import Link from "next/link";
+
 import PlanButton from "./navbuttons/PlanButton";
 import SaveButton from "./navbuttons/SaveButton";
 import Navbutton from "./navbuttons/Navbutton";
+import Navlink from "./navlink/Navlink";
 
 const Navbar = () => {
   return (
@@ -14,16 +15,18 @@ const Navbar = () => {
           <h3 className="font-semibold text-2xl text-white">FITLOG</h3>
         </div>
 
-        <div>
+        {/* <div>
           <ul className="hidden md:flex gap-3 text-gray-400">
             <li>
-              <Link href="/">Workouts</Link>
+              <Link href="/" >Workouts</Link>
             </li>
             <li>
-              <Link href="/myplan">My Plan</Link>
+              <Link href="/myplan" >My Plan</Link>
             </li>
           </ul>
-        </div>
+        </div> */}
+
+        <Navlink/>
 
         <div className="flex gap-3">
           <PlanButton />
